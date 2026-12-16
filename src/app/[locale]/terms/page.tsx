@@ -1,0 +1,12 @@
+import { notFound } from "next/navigation";
+import { PageHero } from "@/components/layout/page-hero";
+import { isLocale } from "@/lib/i18n";
+
+type TermsPageProps = { params: Promise<{ locale: string }> };
+
+export default async function TermsPage({ params }: TermsPageProps) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const en = locale === "en";
+  return <main id="main-content"><PageHero eyebrow={en ? "MVP terms" : "Conditions du MVP"} title={en ? "Planning content, not travel authority." : "Du contenu de préparation, pas une autorité voyage."} /><section className="content-page"><article className="prose"><h2>{en ? "Demonstration and provisional status" : "Statut démonstratif et provisoire"}</h2><p>{en ? "Routes, schedules, articles, merchandise and partnership opportunities in this localhost MVP are planning demonstrations. They must not be treated as confirmed travel, commercial availability, road safety advice, border advice or a completed expedition record." : "Itinéraires, dates, articles, produits et partenariats de ce MVP local sont des démonstrations. Ils ne constituent ni voyage confirmé, disponibilité commerciale, conseil de sécurité routière ou frontière, ni récit d'une expédition terminée."}</p><h2>{en ? "No transactions" : "Aucune transaction"}</h2><p>{en ? "The shop does not process payments, place orders or reserve products. Interest forms only save a local expression of interest." : "La boutique ne traite aucun paiement, commande ou réservation. Les formulaires enregistrent uniquement un intérêt local."}</p><h2>{en ? "Travel decisions" : "Décisions de voyage"}</h2><p>{en ? "Confirm current entry rules, health guidance, road conditions, insurance, permits and local safety with competent authorities and current local information. The displayed route does not promise a safe or continuous road." : "Vérifiez les règles d'entrée, santé, routes, assurances, permis et sécurité auprès des autorités compétentes et d'informations locales à jour. La route affichée ne promet aucune route sûre ni continue."}</p><h2>{en ? "Brand assets" : "Actifs de marque"}</h2><p>{en ? "The Beyond4 wordmark is provisional pending final legal and trademark review. Media and geographic datasets retain the licenses and attributions documented in the project." : "Le logotype Beyond4 est provisoire en attente d'une revue juridique et de marque. Les médias et données géographiques conservent les licences et attributions documentées."}</p></article></section></main>;
+}

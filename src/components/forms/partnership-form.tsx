@@ -1,0 +1,11 @@
+"use client";
+
+import { useActionState } from "react";
+import { FormResultMessage } from "@/components/forms/form-result";
+import type { Locale } from "@/lib/i18n";
+import { submitPartnership } from "@/services/submission-actions";
+
+export function PartnershipForm({ locale }: { locale: Locale }) {
+  const [state, action, pending] = useActionState(submitPartnership, undefined);
+  return <form action={action} className="form-stack"><input type="hidden" name="locale" value={locale} /><div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}><label className="form-field"><span>{locale === "en" ? "Full name" : "Nom complet"}</span><input className="input" name="name" minLength={2} required /></label><label className="form-field"><span>{locale === "en" ? "Company" : "Entreprise"}</span><input className="input" name="company" minLength={2} required /></label></div><label className="form-field"><span>{locale === "en" ? "Email" : "E-mail"}</span><input className="input" type="email" name="email" required /></label><label className="form-field"><span>{locale === "en" ? "Partnership type" : "Type de partenariat"}</span><select className="select" name="partnershipType" required defaultValue=""><option value="" disabled>{locale === "en" ? "Select a type" : "Choisir un type"}</option><option>{locale === "en" ? "Travel" : "Voyage"}</option><option>{locale === "en" ? "Automotive" : "Automobile"}</option><option>{locale === "en" ? "Outdoor and camping" : "Outdoor et camping"}</option><option>{locale === "en" ? "Technology" : "Technologie"}</option><option>{locale === "en" ? "Editorial or other" : "Éditorial ou autre"}</option></select></label><label className="form-field"><span>{locale === "en" ? "Tell us about the collaboration" : "Parlez-nous de la collaboration"}</span><textarea className="textarea" name="message" minLength={20} maxLength={4000} required /></label><label className="checkbox-row"><input type="checkbox" name="consent" required /><span>{locale === "en" ? "I consent to local storage of this partnership inquiry." : "J'autorise l'enregistrement local de cette demande de partenariat."}</span></label><button className="button button-primary" type="submit" disabled={pending}>{pending ? "…" : locale === "en" ? "Submit inquiry" : "Envoyer la demande"}</button><FormResultMessage result={state} /></form>;
+}

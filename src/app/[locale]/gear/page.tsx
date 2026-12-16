@@ -1,0 +1,15 @@
+import { BatteryCharging, CircleGauge, Droplets, HeartPulse, TentTree, Wrench } from "lucide-react";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { PageHero } from "@/components/layout/page-hero";
+import { isLocale } from "@/lib/i18n";
+
+type GearPageProps = { params: Promise<{ locale: string }> };
+
+export default async function GearPage({ params }: GearPageProps) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const en = locale === "en";
+  const systems = [[TentTree, en ? "Shelter & sleep" : "Abri & sommeil", en ? "Family comfort, shade, ventilation, insect protection and a simple pitch." : "Confort familial, ombre, ventilation, insectes et montage simple."], [Droplets, en ? "Water" : "Eau", en ? "Storage, practical daily capacity, filtration and a conservative reserve." : "Stockage, capacité quotidienne, filtration et réserve prudente."], [BatteryCharging, en ? "Power" : "Énergie", en ? "Essential navigation, communications and refrigeration without fragile complexity." : "Navigation, communications et conservation essentielles sans complexité fragile."], [HeartPulse, en ? "Health & safety" : "Santé & sécurité", en ? "First aid, child seating, fire safety and current professional guidance." : "Premiers secours, sièges enfants, incendie et conseil professionnel à jour."], [Wrench, en ? "Vehicle repair" : "Réparation véhicule", en ? "Serviceability, spares and skills matched to a specific inspected vehicle." : "Réparabilité, pièces et compétences adaptées au véhicule inspecté."], [CircleGauge, en ? "Weight & simplicity" : "Poids & simplicité", en ? "Every addition earns its space by improving safety, calm or essential comfort." : "Chaque objet doit améliorer la sécurité, le calme ou le confort essentiel."]] as const;
+  return <main id="main-content"><PageHero eyebrow={en ? "Field systems" : "Systèmes terrain"} title={en ? "Carry less. Prepare better." : "Emporter moins. Préparer mieux."} intro={en ? "A needs-led equipment philosophy for a family living from a vehicle. This is planning guidance, not a claim that final gear has been purchased." : "Une philosophie d'équipement fondée sur les besoins d'une famille vivant autour d'un véhicule. Ce sont des préparatifs, pas la liste finale d'un achat réalisé."} image="/images/story-camp.webp" /><section className="section shell"><div className="editorial-grid"><div><div className="product-grid" style={{ gridTemplateColumns: "repeat(2,1fr)" }}>{systems.map(([Icon, title, description]) => <article key={title} className="admin-panel" style={{ marginTop: 0 }}><Icon size={26} color="var(--sunset-terracotta)" /><h2 style={{ fontSize: "1.65rem", margin: "1rem 0 .7rem" }}>{title}</h2><p style={{ color: "var(--muted)" }}>{description}</p></article>)}</div></div><aside style={{ position: "relative", minHeight: "38rem" }}><Image src="/images/story-camp.webp" alt={en ? "Open expedition landscape used as a planning visual" : "Paysage ouvert utilisé comme visuel de préparation"} fill sizes="40vw" style={{ objectFit: "cover" }} /></aside></div></section></main>;
+}

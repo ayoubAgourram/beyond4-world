@@ -1,0 +1,12 @@
+import { notFound } from "next/navigation";
+import { PageHero } from "@/components/layout/page-hero";
+import { isLocale } from "@/lib/i18n";
+
+type LegalPageProps = { params: Promise<{ locale: string }> };
+
+export default async function PrivacyPage({ params }: LegalPageProps) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const en = locale === "en";
+  return <main id="main-content"><PageHero eyebrow={en ? "Local MVP policy" : "Politique du MVP local"} title={en ? "Privacy is a journey requirement." : "La confidentialité est une exigence du voyage."} /><section className="content-page"><article className="prose"><h2>{en ? "Local storage" : "Stockage local"}</h2><p>{en ? "This development version stores newsletter consent, contact messages, partnership requests and product-interest signals in a local SQLite database. It does not send confirmation emails, use advertising trackers or synchronize with social networks." : "Cette version enregistre localement dans SQLite les consentements, messages, partenariats et intérêts produits. Elle n'envoie pas d'e-mail, n'utilise pas de traceur publicitaire et ne synchronise aucun réseau social."}</p><h2>{en ? "Family and expedition privacy" : "Vie privée familiale et expédition"}</h2><p>{en ? "The public site never includes real-time GPS, exact campsites, live arrival plans, identity documents or accounts for children. Published checkpoints must be broad, manually approved and delayed." : "Le site public n'inclut aucun GPS en direct, camping exact, plan d'arrivée en direct, pièce d'identité ou compte enfant. Les points publiés doivent être larges, approuvés manuellement et différés."}</p><h2>{en ? "Media metadata" : "Métadonnées médias"}</h2><p>{en ? "Uploaded production images should have GPS EXIF data removed. The current public MVP uses licensed demonstration assets with attribution documented in the repository." : "Les images futures doivent être privées de leurs données GPS EXIF. Le MVP public utilise des ressources de démonstration sous licence, avec attribution documentée."}</p><h2>{en ? "Future production" : "Future production"}</h2><p>{en ? "Before a public launch, retention, data-subject requests, analytics, cookies, backups, hosting locations and legal contacts must be reviewed and updated for the operating jurisdiction." : "Avant un lancement public, durée de conservation, droits des personnes, statistiques, cookies, sauvegardes, hébergement et contacts légaux devront être adaptés à la juridiction concernée."}</p></article></section></main>;
+}
